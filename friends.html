@@ -11,16 +11,38 @@
   <title>friends</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Courgette&family=Rubik+Spray+Paint&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="candles.css">
 </head>
 <body class="unlocked">
   <audio id="bgm" src="music/marias1.mp3" preload="auto"></audio>
 
-  <button class="back-btn" id="backBtn">click to go back beb</button>
+  <button class="back-btn" id="backBtn">back</button>
 
-  <main class="hero">
-    <h1>friends</h1>
+  <main class="hero friends">
+
+    <!-- TOP: sophie -->
+    <a class="fr-card" href="sophie.html" style="--d: 0.8s">
+      <div class="fr-photo"><img src="images/sophie.jpg" alt="" onerror="this.remove()"></div>
+      <h3>sophie</h3>
+    </a>
+
+    <!-- BOTTOM: daniel, medium text, ryuu -->
+    <div class="fr-bottom">
+
+      <a class="fr-card" href="daniel.html" style="--d: 2.6s">
+        <div class="fr-photo"><img src="images/daniel.jpg" alt="" onerror="this.remove()"></div>
+        <h3>daniel</h3>
+      </a>
+
+      <p class="fr-text pop" style="--d: 6s">~ medium text ~</p>
+
+      <a class="fr-card" href="ryuu.html" style="--d: 4.4s">
+        <div class="fr-photo"><img src="images/ryuu.jpg" alt="" onerror="this.remove()"></div>
+        <h3>ryuu</h3>
+      </a>
+
+    </div>
   </main>
 
   <script src="music.js"></script>
@@ -28,13 +50,25 @@
     const bgm = document.getElementById('bgm');
     playMusic(bgm);
 
-    document.getElementById('backBtn').addEventListener('click', () => {
+    // Fade everything out, then go to the next page
+    function leaveTo(url, ms) {
       document.body.classList.add('leaving');
-      fadeTo(bgm, 0, 1200);
+      fadeTo(bgm, 0, ms - 100);
       setTimeout(() => {
         saveMusicTime(bgm);
-        window.location.href = 'index2.html';
-      }, 1300);
+        window.location.href = url;
+      }, ms);
+    }
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+      leaveTo('index2.html', 1300);
+    });
+
+    document.querySelectorAll('.fr-card').forEach(card => {
+      card.addEventListener('click', e => {
+        e.preventDefault();
+        leaveTo(card.getAttribute('href'), 1300);
+      });
     });
 
     window.addEventListener('pageshow', e => {
